@@ -173,13 +173,13 @@ If commands use an array of parameter objects instead of JSON Schema:
 }
 ```
 
-Note: `enum` type becomes `string` — enum values are documentation, not enforced in the schema
+Note: `enum` type becomes `string` - enum values are documentation, not enforced in the schema
 (they're enforced in the generated Zod schemas and n8n options instead).
 
 ### Missing fields
 
 Add these if absent:
-- `displayName` on skills/commands — derive from `name` by capitalizing and spacing
-- `path` on skills/commands — derive from `name` as `skills/<name>.md` or `commands/<name>.md`
-- `keywords` on skills/commands — extract key terms from `description`
-- `templates` array — add empty `[]` if no templates exist
+- `displayName` on skills/commands - derive from `name` by capitalizing and spacing
+- `path` on skills/commands - derive from `name` as `skills/<name>.md` or `commands/<name>.md`
+- `keywords` on skills/commands - extract key terms from `description`
+- `templates` array - add empty `[]` if no templates exist

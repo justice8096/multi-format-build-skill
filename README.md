@@ -1,35 +1,50 @@
 # Multi-Format Build Skill
 
-A reusable Claude skill that generates TypeScript build systems for skill/plugin projects, compiling a single `source/manifest.json` into 6 distribution formats.
+A Claude skill that scaffolds a build system for a skill or plugin project. You write your content once. The generated `build.ts` compiles it into six formats.
 
-## Output Formats
+It is a set of instructions and a build template. Claude writes the files into your project. You run the build.
 
-1. **Claude Plugin** — Ready-to-install Claude Code plugin
-2. **OpenAI Functions** — Function calling schemas for GPT-4
-3. **n8n Node** — Community node definition for n8n workflows
-4. **Prompt Library** — Model-agnostic YAML prompt templates
-5. **MCP Server** — Full TypeScript MCP server with tools
-6. **Standalone CLI** — Command-line tool with subcommands
+## The six formats
 
-## How It Works
+| Format | What you get |
+|---|---|
+| Claude plugin | A plugin folder with skills and commands |
+| OpenAI functions | Function-calling schemas as JSON |
+| n8n node | A community node definition |
+| Prompt library | YAML prompt files that work with any model |
+| MCP server | A TypeScript server project with one tool per command |
+| Standalone CLI | A command-line tool with one subcommand per command |
 
-Write your domain knowledge once as markdown files with a standardized manifest, and the generated `build.ts` compiles everything into all 6 formats automatically.
+## How to use it
 
-## Usage
+Ask Claude, for example:
 
-When this skill is installed, ask Claude to:
-- "Scaffold a new skill project for [domain]"
-- "Add multi-format build output to my existing skill"
-- "Generate a build system for my plugin"
+- "Scaffold a new skill project for bird identification."
+- "Add multi-format build output to my skill."
+- "Generate a build system for my plugin."
 
-## Manifest Schema
+Claude then:
 
-See `references/manifest-schema.md` for the full schema reference.
+1. Writes or checks `source/manifest.json`.
+2. Writes `build.ts` from the template, unchanged.
+3. Writes `package.json`, `tsconfig.json` and `.gitignore`.
+4. Asks you to install the dev dependencies and run the `validate` and `build` scripts.
 
-## Build Template
+## What is in the skill
 
-See `references/build-template.md` for the canonical domain-agnostic build script.
+| File | What it holds |
+|---|---|
+| `skills/multi-format-build/SKILL.md` | The steps |
+| `skills/multi-format-build/references/manifest-schema.md` | The manifest format |
+| `skills/multi-format-build/references/build-template.md` | The build script template |
 
-## License
+## Data and privacy
 
-MIT
+- The skill collects nothing and sends nothing.
+- Claude writes files only into the project folder you name.
+- The generated project uses packages from the public npm registry when you install its dev dependencies. That step is yours to run.
+- Your Claude conversation is covered by Anthropic's privacy policy: https://www.anthropic.com/legal/privacy
+
+## Licence
+
+CC0-1.0. See `LICENSE`.

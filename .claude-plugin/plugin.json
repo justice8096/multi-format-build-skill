@@ -1,0 +1,13 @@
+{
+  "name": "multi-format-build",
+  "version": "1.1.0",
+  "description": "Guides Claude to scaffold a TypeScript build system that compiles one skill or plugin source into six formats: Claude plugin, OpenAI function schemas, n8n node, YAML prompt library, MCP server and standalone CLI.",
+  "author": {
+    "name": "Justice E. Chase",
+    "url": "https://github.com/justice8096"
+  },
+  "license": "CC0-1.0",
+  "homepage": "https://github.com/justice8096/multi-format-build-skill",
+  "repository": "https://github.com/justice8096/multi-format-build-skill",
+  "keywords": ["build", "skills", "plugins", "typescript", "scaffold"]
+}

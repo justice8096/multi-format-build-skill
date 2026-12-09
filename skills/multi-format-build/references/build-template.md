@@ -1,12 +1,12 @@
-﻿# Build Template Reference
+# Build Template Reference
 
-This is the canonical `build.ts` template. It is **fully manifest-driven** â€” there are NO placeholder
+This is the canonical `build.ts` template. It is **fully manifest-driven** - there are NO placeholder
 tokens to replace. Every project-specific value (name, slug, icon, descriptions) is read dynamically
 from `source/manifest.json` at build time.
 
 **CRITICAL: Domain-agnostic rule.** The generated build.ts must NEVER contain hardcoded domain
 strings. No project names, no domain keywords, no skill-specific terminology. Everything comes
-from the manifest. This applies to ALL format generators including the CLI generator â€” the CLI
+from the manifest. This applies to ALL format generators including the CLI generator - the CLI
 should construct display strings from `manifest.metadata.name` at runtime, not inline them as
 string literals in the build script.
 
@@ -430,7 +430,7 @@ function generateCli(manifest: Manifest): void {
       '        displayName: "' + cmd.displayName + '",', "        params: {", ...paramLines, "        },", "      };"].join("\n"));
   }
   const cliCode = ["#!/usr/bin/env tsx",
-    "// Auto-generated CLI â€” project name is read from manifest at build time",
+    "// Auto-generated CLI - project name is read from manifest at build time",
     "// Run: tsx cli.ts <command> [--param value ...]", "",
     'const VERSION = "' + manifest.metadata.version + '";',
     'const NAME = "' + manifest.metadata.name + '";', "",
